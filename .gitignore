@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.env
+
+# Generated datasets
+data/attendance/*.csv
+
+# Keep generated reports
+!reports/*.json
+
+# Temporary files
+*.tmp
+*.log

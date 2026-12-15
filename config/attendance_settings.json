@@ -1,0 +1,33 @@
+
+{
+  "project": "Student Attendance Portal",
+  "version": "1.0.0",
+  "target_records": 45000,
+  "random_seed": 42,
+  "output_file": "data/attendance/attendance.csv",
+  "report_file": "reports/attendance_report.json",
+  "date_range": {
+    "start": "2026-01-01",
+    "end": "2026-12-01"
+  },
+  "generation": {
+    "missing_subject_rate": 0.01,
+    "missing_check_in_rate": 0.02,
+    "duplicate_rate": 0.005
+  },
+  "validation": {
+    "allowed_statuses": ["Present", "Absent", "Late"],
+    "required_columns": [
+      "record_id",
+      "student_id",
+      "attendance_date",
+      "subject",
+      "status",
+      "check_in_time"
+    ]
+  },
+  "preprocessing": {
+    "missing_subject_value": "Unknown",
+    "remove_duplicates": true
+  }
+}

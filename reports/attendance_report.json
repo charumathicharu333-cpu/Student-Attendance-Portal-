@@ -1,0 +1,13 @@
+{
+    "project": "Student Attendance Portal",
+    "original_rows": 45225,
+    "cleaned_rows": 45000,
+    "duplicates_removed": 225,
+    "missing_values_before": 1270,
+    "missing_values_after": 0,
+    "memory_before_mb": 14.315,
+    "memory_after_mb": 11.75,
+    "execution_time_seconds": 0.23311,
+    "records_per_second": 193041.66,
+    "output_file": "data\\attendance\\cleaned_attendance.csv"
+}
