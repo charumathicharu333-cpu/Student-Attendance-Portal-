@@ -1,0 +1,23 @@
+{
+    "project": "Student Attendance Portal",
+    "task": "Day 21 NumPy Vector Calculations",
+    "input_records": 45000,
+    "unique_students": 4999,
+    "configured_subjects": 4,
+    "unknown_subject_records": 455,
+    "tensor_shape": [
+        4999,
+        4,
+        3
+    ],
+    "output_records": 4999,
+    "average_attendance": 80.1,
+    "eligible_students": 3619,
+    "ineligible_students": 1380,
+    "execution_time_seconds": 0.043237,
+    "records_per_second": 1040770.45,
+    "input_memory_mb": 14.282,
+    "output_memory_mb": 0.696,
+    "numpy_version": "2.4.6",
+    "output_file": "data\\attendance\\numpy_results.csv"
+}

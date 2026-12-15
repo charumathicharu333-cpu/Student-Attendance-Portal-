@@ -1,186 +1,206 @@
-\# Student Attendance Portal
+# Student Attendance Portal
 
+A Python-based Student Attendance Portal that generates, cleans, analyzes, and processes synthetic student attendance records using Pandas and NumPy.
 
+## Project Features
 
-\## Project Overview
+- Synthetic attendance data generation
+- Data validation
+- Duplicate record removal
+- Missing value handling
+- Attendance data analysis
+- NumPy vectorized attendance calculations
+- Subject-wise attendance analysis
+- Attendance eligibility calculation
+- Performance benchmarking
+- Data visualization using Jupyter Notebook
+- Automated unit testing using Pytest
+- One-command pipeline execution
+- Continuous Integration using GitHub Actions
 
-The Student Attendance Portal is a Python-based data processing project designed to generate, validate, clean, and analyze large-scale student attendance records using Pandas and NumPy.
+## Technologies Used
 
+- Python 3.11
+- Pandas
+- NumPy
+- Matplotlib
+- JupyterLab
+- Pytest
+- Git and GitHub
+- GitHub Actions
 
+## Dataset
 
-The project processes 45,000 synthetic attendance records and produces a cleaned dataset and performance report.
-
-
-
-\## Technologies Used
-
-\- Python 3.11
-
-\- Pandas
-
-\- NumPy
-
-\- JupyterLab
-
-\- Matplotlib
-
-\- Pytest
-
-\- GitHub Actions
-
-\- Bandit
-
-
-
-\## Project Features
-
-\- Synthetic attendance data generation
-
-\- Configurable settings using JSON
-
-\- Input validation and error handling
-
-\- Duplicate record removal
-
-\- Missing value handling
-
-\- Attendance data analysis
-
-\- Data visualization
-
-\- Automated unit testing
-
-\- One-command execution
-
-\- Continuous Integration using GitHub Actions
-
-
-
-\## Dataset
-
-\- Generated records: 45,225
-
-\- Cleaned records: 45,000
-
-\- Duplicate rows removed: 225
-
-\- Missing values after cleaning: 0
-
-\- Columns: 6
-
-
-
-\## Performance Results
+The project generates synthetic student attendance records.
 
 | Metric | Result |
-
 |---|---:|
+| Generated records | 45,225 |
+| Cleaned records | 45,000 |
+| Duplicate rows removed | 225 |
+| Missing values before cleaning | 1,270 |
+| Missing values after cleaning | 0 |
+| Configured subjects | 4 |
+| Unique students | 4,999 |
 
-| Original rows | 45,225 |
+## NumPy Attendance Analysis
 
-| Cleaned rows | 45,000 |
+The NumPy engine performs vectorized calculations on attendance records.
 
-| Duplicates removed | 225 |
+- Converts attendance statuses into numerical values.
+- Calculates overall attendance scores.
+- Performs subject-wise attendance calculations.
+- Applies configurable attendance weights.
+- Calculates eligibility using a 75% threshold.
+- Uses NumPy matrix operations for transformed metrics.
 
-| Missing values before | 1,270 |
+### Latest Recorded Results
 
-| Missing values after | 0 |
+| Metric | Result |
+|---|---:|
+| Average attendance | 80.1% |
+| Eligible students | 3,619 |
+| Ineligible students | 1,380 |
+| Tensor shape | 4,999 × 4 × 3 |
+| NumPy execution time | 0.041003 seconds |
+| NumPy throughput | 1,097,467.29 records/sec |
+| Input memory | 14.282 MB |
+| Output memory | 0.696 MB |
 
-| Memory before | 14.315 MB |
+*Performance reflects a measured run and may vary depending on hardware and system load.*
 
-| Memory after | 11.75 MB |
+## Project Structure
 
-| Execution time | 0.233110 seconds |
-
-| Throughput | 193,041.66 records/sec |
-
-
-
-\*Performance reflects one measured run and may vary by machine and system load.\*
-
-
-
-\## Project Execution
-
-
-
-Activate the Conda environment and run:
-
-
-
-```bash
-
-scripts\\run\_project.bat
-
+```text
+Student-Attendance-Portal/
+│
+├── config/
+│   ├── attendance_settings.json
+│   └── numpy_settings.json
+│
+├── data/
+│   └── attendance/
+│       ├── attendance.csv
+│       ├── cleaned_attendance.csv
+│       └── numpy_results.csv
+│
+├── notebooks/
+│   └── attendance_analysis.ipynb
+│
+├── reports/
+│   ├── attendance_report.json
+│   └── numpy_benchmark.json
+│
+├── scripts/
+│   ├── run_project.bat
+│   └── run_day21.py
+│
+├── src/
+│   └── attendance/
+│       ├── generator.py
+│       ├── validation.py
+│       ├── preprocessing.py
+│       └── numpy_engine.py
+│
+├── tests/
+│   ├── test_attendance.py
+│   └── test_numpy_engine.py
+│
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+│
+├── DESIGN.md
+├── TRADE_OFFS.md
+├── requirements.txt
+└── README.md
 ```
 
+## Environment Setup
 
+Activate the project Conda environment:
 
-This automatically generates the dataset, preprocesses records, and executes tests.
+```cmd
+conda activate E:\conda-envs\attendance-day21
+```
 
+Install dependencies if required:
 
+```cmd
+python -m pip install -r requirements.txt
+```
 
-\## Run Tests
+## Run the Complete Day 21 Pipeline
 
+From the project root directory, execute:
 
+```cmd
+python scripts\run_day21.py
+```
 
-```bash
+This automatically:
 
+1. Generates synthetic attendance records.
+2. Preprocesses and cleans the dataset.
+3. Removes duplicate records.
+4. Handles missing values.
+5. Runs NumPy vector calculations.
+6. Generates attendance results and benchmark reports.
+7. Executes the automated test suite.
+
+## Run Individual Tests
+
+```cmd
 python -m pytest tests -v
-
 ```
 
+Latest recorded test result:
 
+- Total tests: 30
+- Passed: 30
+- Failed: 0
 
-\## Jupyter Notebook
+## Run the Original Project Workflow
 
+The original batch workflow is also available:
 
+```cmd
+scripts\run_project.bat
+```
 
-Open the notebook:
+## Jupyter Notebook
 
+Open:
 
+```text
+notebooks/attendance_analysis.ipynb
+```
 
-`notebooks/attendance\_analysis.ipynb`
+The notebook includes dataset inspection, attendance statistics, subject analysis, visualizations, and performance reporting.
 
+## Continuous Integration
 
+GitHub Actions runs the automated test suite when code is pushed to or a pull request targets the `main` branch.
 
-It includes dataset inspection, attendance statistics, subject analysis, visualizations, and performance reporting.
+## Security and Data Privacy
 
+- Uses synthetic attendance records.
+- Does not require real student personal information.
+- Includes input validation and automated tests.
+- Bandit reported no findings at the medium-or-higher severity threshold in the latest recorded scan.
 
+## Future Improvements
 
-\## Continuous Integration
+- Interactive attendance dashboard
+- Student and administrator authentication
+- Role-based access control
+- Database integration
+- Cloud deployment
 
-
-
-GitHub Actions automatically runs the test suite on pushes and pull requests targeting the main branch.
-
-
-
-\## Testing
-
-\- Total tests: 14
-
-\- Passed: 14
-
-\- Failed: 0
-
-
-
-\## Data Privacy
-
-This project uses synthetic attendance data. No real student personal information is included.
-
-
-
-\## Author
+## Author
 
 Charumathi S
 
-
-
-\## License
+## License
 
 This project is intended for educational and learning purposes.
-
-
-

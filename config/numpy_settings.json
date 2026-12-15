@@ -1,0 +1,28 @@
+
+{
+    "project": "Student Attendance Portal",
+    "task": "Day 21 NumPy Vector Calculations",
+    "expected_records": 45000,
+    "subjects": [
+        "Mathematics",
+        "Science",
+        "English",
+        "Computer Science"
+    ],
+    "status_encoding": {
+        "Present": 1,
+        "Late": 0.5,
+        "Absent": 0
+    },
+    "attendance_weights": [0.30, 0.25, 0.20, 0.25],
+    "attendance_threshold": 75.0,
+    "transformation_matrix": [
+        [1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0],
+        [0.0, 0.0, 1.0],
+        [0.25, 0.25, 0.50]
+    ],
+    "input_file": "data/attendance/cleaned_attendance.csv",
+    "output_file": "data/attendance/numpy_results.csv",
+    "report_file": "reports/numpy_benchmark.json"
+}
