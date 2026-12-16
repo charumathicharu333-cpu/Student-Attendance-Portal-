@@ -1,0 +1,22 @@
+
+{
+    "input_path": "data/attendance/day22_raw.csv",
+    "output_dir": "data/processed",
+    "report_path": "reports/preprocessing_benchmark.json",
+    "target_column": "attendance_status",
+    "test_size": 0.2,
+    "random_state": 42,
+    "expected_records": 50000,
+    "numeric_columns": [
+        "attendance_percentage",
+        "study_hours",
+        "internal_marks"
+    ],
+    "categorical_columns": [
+        "department",
+        "subject"
+    ],
+    "outlier_method": "iqr",
+    "missing_value_strategy": "median",
+    "categorical_missing_strategy": "most_frequent"
+}

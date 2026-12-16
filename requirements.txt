@@ -4,3 +4,5 @@ pytest>=9,<10
 jupyterlab>=4.7,<5
 matplotlib>=3.11,<4
 bandit>=1.9,<2
+scikit-learn>=1.9,<2
+joblib>=1.6,<2
