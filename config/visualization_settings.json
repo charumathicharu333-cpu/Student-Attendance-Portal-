@@ -1,0 +1,39 @@
+
+{
+    "project": "Student Attendance Portal",
+    "task": "Day 22 Task 2 Exploratory Data Visualizations",
+    "input_file": "data/attendance/day22_raw.csv",
+    "expected_records": 50000,
+    "allow_extra_input_records": true,
+    "random_seed": 42,
+    "required_columns": [
+        "student_id",
+        "department",
+        "subject",
+        "attendance_percentage",
+        "study_hours",
+        "internal_marks",
+        "attendance_status"
+    ],
+    "numerical_columns": [
+        "attendance_percentage",
+        "study_hours",
+        "internal_marks"
+    ],
+    "output_directory": "outputs/charts",
+    "report_file": "reports/visualization_benchmark.json",
+    "image_format": "png",
+    "image_dpi": 150,
+    "figure_width": 12,
+    "figure_height": 8,
+    "attendance_min": 0,
+    "attendance_max": 100,
+    "marks_min": 0,
+    "marks_max": 150,
+    "chart_names": [
+        "correlation_heatmap.png",
+        "feature_heatmap.png",
+        "attendance_distribution.png",
+        "attendance_marks_relationship.png"
+    ]
+}
