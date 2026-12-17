@@ -1,0 +1,20 @@
+
+{
+  "dataset_size": 55000,
+  "random_state": 42,
+  "test_size": 0.2,
+  "model": "LinearSVC",
+  "max_features": 20000,
+  "ngram_range": [1, 2],
+  "min_df": 2,
+  "max_iter": 3000,
+  "class_labels": [
+    "Positive",
+    "Negative",
+    "Neutral"
+  ],
+  "input_file": "data/sentiment/student_feedback.csv",
+  "model_file": "models/sentiment/svm_sentiment_model.joblib",
+  "report_file": "reports/sentiment_benchmark.json",
+  "output_file": "outputs/sentiment/sentiment_predictions.csv"
+}

@@ -204,3 +204,62 @@ Charumathi S
 ## License
 
 This project is intended for educational and learning purposes.
+
+
+
+## Day 23 – Student Feedback Sentiment Classification
+
+### Overview
+Implemented an advanced sentiment classification system using
+TF-IDF and Linear Support Vector Machine (LinearSVC).
+
+The system classifies student feedback into:
+- Positive
+- Negative
+- Neutral
+
+### Dataset
+- Total records: 55,000
+- Training records: 44,000
+- Testing records: 11,000
+- Missing values: 0
+- Duplicate IDs: 0
+
+### Model
+- Algorithm: LinearSVC
+- Feature extraction: TF-IDF
+- N-grams: Unigrams and bigrams
+- Maximum features: 20,000
+
+### Performance
+| Metric | Result |
+|---|---:|
+| Accuracy | 100.00% |
+| Training time | 3.899338 seconds |
+| Prediction time | 0.148913 seconds |
+| Total execution time | 4.478401 seconds |
+| Test cases passed | 23/23 |
+
+Note: The dataset is synthetic and contains repeated templates.
+The accuracy is not representative of real-world generalization.
+
+### Generated Files
+- data/sentiment/student_feedback.csv
+- models/sentiment/svm_sentiment_model.joblib
+- outputs/sentiment/sentiment_predictions.csv
+- reports/sentiment_benchmark.json
+
+### Run the Project
+```cmd
+python -m src.attendance.sentiment_data
+python -m src.attendance.sentiment_model
+```
+
+### Run Tests
+```cmd
+python -m pytest tests/test_sentiment.py -v
+```
+
+### Technologies
+Python, Pandas, NumPy, Scikit-learn, TF-IDF,
+LinearSVC, Joblib, Pytest.

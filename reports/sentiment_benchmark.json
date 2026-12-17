@@ -1,0 +1,78 @@
+{
+    "project": "Student Attendance Portal",
+    "task": "Day 23 - Sentiment Classification",
+    "model": "TF-IDF + LinearSVC",
+    "dataset_records": 55000,
+    "training_records": 44000,
+    "testing_records": 11000,
+    "class_distribution": {
+        "Positive": 18334,
+        "Neutral": 18333,
+        "Negative": 18333
+    },
+    "accuracy": 1.0,
+    "accuracy_percentage": 100.0,
+    "classification_report": {
+        "Negative": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3667.0
+        },
+        "Neutral": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3666.0
+        },
+        "Positive": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3667.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 11000.0
+        },
+        "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 11000.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            3667,
+            0,
+            0
+        ],
+        [
+            0,
+            3666,
+            0
+        ],
+        [
+            0,
+            0,
+            3667
+        ]
+    ],
+    "confusion_matrix_labels": [
+        "Negative",
+        "Neutral",
+        "Positive"
+    ],
+    "training_time_seconds": 3.488412,
+    "prediction_time_seconds": 0.110591,
+    "total_execution_time_seconds": 3.972607,
+    "training_records_per_second": 12613.19,
+    "prediction_records_per_second": 99465.78,
+    "sklearn_version": "1.9.1",
+    "model_path": "models\\sentiment\\svm_sentiment_model.joblib",
+    "predictions_path": "outputs\\sentiment\\sentiment_predictions.csv"
+}
