@@ -1,143 +1,66 @@
-# Student Attendance Portal — Design Document
+# Day 23 – Student Attendance Regression Model
 
-## 1. Architecture Overview
+## 1. Project Overview
 
-The project follows a modular Python architecture. Each module has a separate responsibility for data generation, validation, preprocessing, numerical calculations, and testing.
+This module uses Scikit-Learn Linear Regression to predict student attendance percentages using synthetic student records.
 
-The application uses Pandas for data processing and NumPy for efficient vectorized attendance calculations.
+## 2. Dataset
 
-## 2. Project Modules
+- Total records: 55,000
+- Training records: 44,000
+- Testing records: 11,000
+- Random seed: 42
 
-| Module | Responsibility |
-|---|---|
-| generator.py | Generates synthetic attendance records |
-| validation.py | Checks input data and rejects invalid records |
-| preprocessing.py | Removes duplicates and handles missing values |
-| numpy_engine.py | Performs NumPy vectorized attendance calculations |
-| attendance_settings.json | Stores attendance generation and preprocessing settings |
-| numpy_settings.json | Stores NumPy calculation settings and thresholds |
-| test_attendance.py | Tests attendance validation and preprocessing |
-| test_numpy_engine.py | Tests NumPy calculations and input validation |
-| attendance_analysis.ipynb | Performs data analysis and visualization |
-| run_project.bat | Executes the original workflow |
-| run_day21.py | Executes the complete Day 21 workflow and tests |
+## 3. Input Features
 
-## 3. Processing Workflow
+1. Classes attended
+2. Total classes
+3. Assignment score
+4. Previous attendance
 
-1. Load attendance configuration settings.
-2. Generate synthetic attendance data.
-3. Save the raw dataset.
-4. Validate required columns and values.
-5. Remove exact duplicate rows.
-6. Handle missing values.
-7. Convert attendance dates.
-8. Save the cleaned dataset.
-9. Load NumPy configuration settings.
-10. Convert attendance statuses into numerical values.
-11. Construct the student-subject attendance tensor.
-12. Calculate weighted attendance scores.
-13. Perform matrix-based calculations.
-14. Determine student attendance eligibility.
-15. Save NumPy results and benchmark reports.
-16. Execute automated tests.
+Target: Attendance percentage.
 
-## 4. Data Validation
+## 4. Architecture
 
-The validation module checks:
+1. Load external JSON configuration.
+2. Generate synthetic attendance records.
+3. Validate dataset columns and values.
+4. Split data into training and testing datasets.
+5. Train Linear Regression.
+6. Generate predictions.
+7. Calculate evaluation metrics.
+8. Save benchmark results as JSON.
 
-- Input must be a Pandas DataFrame.
-- Dataset must not be empty.
-- Required columns must exist.
-- Record IDs must not be missing or duplicated.
-- Student IDs must not be missing.
-- Attendance status must be valid.
-- Attendance dates must be valid.
+## 5. Evaluation Metrics
 
-## 5. NumPy Calculation Design
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+- Mean Absolute Error (MAE)
+- R-squared score (R²)
 
-The NumPy engine uses vectorized operations to calculate attendance metrics.
+## 6. Performance
 
-### Attendance Status Encoding
+- Training time: 0.266417 seconds
+- Prediction time: 0.001784 seconds
+- Total execution time: 0.320274 seconds
+- Processing throughput: 171,727.85 records/second
 
-| Attendance Status | Numerical Value |
-|---|---:|
-| Present | 1.0 |
-| Late | 0.5 |
-| Absent | 0.0 |
+## 7. Error Handling
 
-### Calculation Process
+The pipeline validates missing files, empty datasets, missing columns, invalid numeric values, attendance ranges and invalid test sizes.
 
-- Groups records by student and configured subject.
-- Creates a three-dimensional attendance tensor.
-- Calculates attendance scores using configurable subject weights.
-- Applies a transformation matrix.
-- Compares attendance percentages against the configured eligibility threshold.
-- Generates student-level numerical results.
+## 8. Testing
 
-The configured attendance threshold is 75%.
+Automated pytest tests cover successful training, missing files, invalid input, edge cases and reproducibility.
 
-Unknown subjects are retained in overall attendance calculations but excluded from configured subject-wise calculations.
+## 9. Security
 
-## 6. Error Handling
+Only synthetic student data is used. Configuration is maintained outside the Python source code.
 
-The project uses:
+## 10. Future Improvements
 
-- TypeError for incorrect input types.
-- ValueError for invalid or incomplete datasets.
-- Explicit error checks in the execution script.
-- Automated tests for invalid input scenarios.
-
-## 7. Configuration Management
-
-Settings are maintained outside Python source code in:
-
-- `config/attendance_settings.json`
-- `config/numpy_settings.json`
-
-This allows record counts, random seeds, attendance weights, thresholds, and file paths to be modified without changing application logic.
-
-## 8. Testing Strategy
-
-Pytest is used to test:
-
-- Valid input datasets
-- Empty datasets
-- Missing columns
-- Duplicate IDs
-- Invalid dates and statuses
-- Missing values
-- NumPy tensor calculations
-- Attendance score calculations
-- Invalid numerical inputs
-- Output and benchmark generation
-
-Latest recorded test result: 30 passed, 0 failed.
-
-## 9. Performance and Benchmarking
-
-The project generates a benchmark report containing:
-
-- Input record count
-- Unique student count
-- Tensor dimensions
-- Average attendance
-- Eligible and ineligible student counts
-- Execution time
-- Processing throughput
-- Memory usage
-- NumPy version
-
-## 10. Privacy and Security
-
-- Only synthetic student attendance records are generated.
-- No real student personal information is required.
-- Input validation helps prevent invalid data from entering the calculation pipeline.
-- Automated tests verify expected application behavior.
-
-## 11. Future Improvements
-
-- Interactive attendance dashboard
-- Student and administrator authentication
-- Role-based access control
-- Database integration
-- Cloud deployment
+- Real attendance dataset integration
+- Model persistence
+- Attendance prediction API
+- Interactive dashboard
+- Model monitoring and retraining

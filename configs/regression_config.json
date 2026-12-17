@@ -1,0 +1,22 @@
+
+{
+    "dataset": {
+        "total_records": 55000,
+        "random_seed": 42,
+        "output_file": "data/attendance/regression_dataset.csv"
+    },
+    "model": {
+        "test_size": 0.2,
+        "random_state": 42,
+        "features": [
+            "classes_attended",
+            "total_classes",
+            "assignment_score",
+            "previous_attendance"
+        ],
+        "target": "attendance_percentage"
+    },
+    "benchmark": {
+        "report_file": "reports/regression_benchmark.json"
+    }
+}

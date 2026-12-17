@@ -1,0 +1,25 @@
+{
+    "records": 55000,
+    "training_records": 44000,
+    "testing_records": 11000,
+    "features": [
+        "classes_attended",
+        "total_classes",
+        "assignment_score",
+        "previous_attendance"
+    ],
+    "target": "attendance_percentage",
+    "metrics": {
+        "mse": 31.613601,
+        "rmse": 5.622597,
+        "mae": 4.2969,
+        "r2_score": 0.906333
+    },
+    "timings": {
+        "training_seconds": 0.092117,
+        "prediction_seconds": 0.00114,
+        "total_seconds": 0.13156,
+        "records_per_second": 418061.15
+    },
+    "model": "Scikit-Learn LinearRegression"
+}

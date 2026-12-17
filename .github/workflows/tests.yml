@@ -1,4 +1,3 @@
-
 name: Student Attendance Portal CI
 
 on:
@@ -27,3 +26,6 @@ jobs:
 
       - name: Run automated tests
         run: python -m pytest tests -v
+
+      - name: Run Bandit security scan
+        run: python -m bandit -r src -ll
