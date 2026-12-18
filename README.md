@@ -263,3 +263,28 @@ python -m pytest tests/test_sentiment.py -v
 ### Technologies
 Python, Pandas, NumPy, Scikit-learn, TF-IDF,
 LinearSVC, Joblib, Pytest.
+
+
+## Day 24 – PyTorch MLP for MNIST Classification
+
+Implemented a Multi-Layer Perceptron (MLP) using PyTorch to classify handwritten digits from the MNIST dataset.
+
+### Features
+- Loads 60,000 training and 10,000 testing images.
+- Uses a neural network with two hidden layers (128 and 64 neurons).
+- Trains using Adam optimizer and CrossEntropyLoss.
+- Evaluates model accuracy and training performance.
+- Saves the trained model and benchmark report.
+- Uses CPU-based training.
+
+### Results
+- Test Accuracy: 97.25%
+- Training Time: 47.00 seconds
+- Total Pipeline Time: 48.20 seconds
+- Model Parameters: 109,386
+- Unit Tests: 12 passed
+- Full Project Tests: 95 passed
+
+### Run
+```bash
+python -m src.attendance.run_mlp

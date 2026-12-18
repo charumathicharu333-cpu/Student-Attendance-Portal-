@@ -149,3 +149,41 @@ Timings depend on hardware and software configuration.
 
 
 
+
+
+\## Day 24 – PyTorch MLP Trade-offs
+
+
+
+\### Advantages
+
+\- Simple and lightweight neural network architecture.
+
+\- Achieved 97.25% test accuracy on MNIST.
+
+\- CPU execution avoids GPU dependency.
+
+\- Configuration is maintained outside source code.
+
+\- Model weights are saved for future inference.
+
+
+
+\### Limitations
+
+\- MLP does not preserve spatial information as effectively as CNNs.
+
+\- CPU training can be slower than GPU training.
+
+\- Performance depends on hyperparameters and training data.
+
+
+
+\### Future Improvements
+
+\- Compare MLP with CNN architecture.
+
+\- Tune learning rate, batch size, and hidden layer sizes.
+
+\- Evaluate inference speed on unseen images.
+

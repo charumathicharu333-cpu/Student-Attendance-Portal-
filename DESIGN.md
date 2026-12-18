@@ -173,3 +173,33 @@ A separate real-world dataset is required for reliable validation.
 
 
 
+
+
+\## Day 24 – PyTorch MLP Architecture
+
+
+
+\- Dataset: MNIST (60,000 training and 10,000 testing records).
+
+\- Input layer: 784 features (28 × 28 image).
+
+\- Hidden layer 1: 128 neurons with ReLU activation.
+
+\- Hidden layer 2: 64 neurons with ReLU activation.
+
+\- Dropout: 0.1.
+
+\- Output layer: 10 classes (digits 0–9).
+
+\- Loss function: CrossEntropyLoss.
+
+\- Optimizer: Adam.
+
+\- Execution device: CPU.
+
+\- Configuration: configs/mlp\_config.json.
+
+\- Model output: models/attendance/mnist\_mlp.pth.
+
+\- Benchmark output: reports/mlp\_benchmark.json.
+

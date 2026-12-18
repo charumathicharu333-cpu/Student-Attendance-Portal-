@@ -1,0 +1,49 @@
+{
+    "dataset": "MNIST",
+    "training_records": 60000,
+    "test_records": 10000,
+    "model": "PyTorch MLP",
+    "parameters": 109386,
+    "epochs": 5,
+    "training": {
+        "history": [
+            {
+                "epoch": 1,
+                "loss": 0.43575353751977286,
+                "accuracy": 0.8764166666666666
+            },
+            {
+                "epoch": 2,
+                "loss": 0.18206822043657303,
+                "accuracy": 0.9464
+            },
+            {
+                "epoch": 3,
+                "loss": 0.12979471656481426,
+                "accuracy": 0.9618
+            },
+            {
+                "epoch": 4,
+                "loss": 0.1021049766143163,
+                "accuracy": 0.9696
+            },
+            {
+                "epoch": 5,
+                "loss": 0.08248176961342493,
+                "accuracy": 0.9747
+            }
+        ],
+        "training_seconds": 47.00286770000821,
+        "records_per_second": 6382.589290396586
+    },
+    "evaluation": {
+        "correct": 9725,
+        "total": 10000,
+        "accuracy": 0.9725,
+        "evaluation_seconds": 1.1725622999947518,
+        "records_per_second": 8528.331501059482
+    },
+    "total_pipeline_seconds": 48.1998220999958,
+    "device": "CPU",
+    "model_path": "models\\attendance\\mnist_mlp.pth"
+}

@@ -19,3 +19,4 @@ data/attendance/*.csv
 data/sentiment/*.csv
 models/sentiment/*.joblib
 outputs/sentiment/*.csv
+data/mnist/

@@ -1,0 +1,27 @@
+
+{
+  "dataset": {
+    "name": "MNIST",
+    "train_records": 60000,
+    "test_records": 10000,
+    "download": true
+  },
+  "model": {
+    "input_size": 784,
+    "hidden_sizes": [128, 64],
+    "num_classes": 10,
+    "dropout": 0.1
+  },
+  "training": {
+    "epochs": 5,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "seed": 42,
+    "num_workers": 0
+  },
+  "paths": {
+    "data_dir": "data/mnist",
+    "model_path": "models/attendance/mnist_mlp.pth",
+    "report_path": "reports/mlp_benchmark.json"
+  }
+}
