@@ -187,3 +187,123 @@ Timings depend on hardware and software configuration.
 
 \- Evaluate inference speed on unseen images.
 
+
+
+
+
+\## Day 24 – Hugging Face Transformer Trade-offs
+
+
+
+\### 1. Model Selection
+
+FLAN-T5-small was selected for attendance summary generation.
+
+
+
+\*\*Advantages:\*\*
+
+\- Pretrained language model.
+
+\- Supports sequence-to-sequence text generation.
+
+\- Smaller than many larger Transformer models.
+
+\- Supports CPU inference.
+
+
+
+\*\*Limitations:\*\*
+
+\- CPU inference is computationally expensive.
+
+\- Generated text may omit or alter source details.
+
+\- Output requires validation.
+
+
+
+\### 2. Batch Processing
+
+Batch size: 32.
+
+
+
+\*\*Advantages:\*\*
+
+\- Processes multiple records together.
+
+\- Reduces individual model-call overhead.
+
+
+
+\*\*Limitations:\*\*
+
+\- Larger batches require more memory.
+
+\- CPU processing remains time-consuming.
+
+
+
+\### 3. Summary Validation
+
+
+
+\*\*Advantages:\*\*
+
+\- Checks generated candidates against original attendance details.
+
+\- Factual fallback summaries ensure complete output.
+
+
+
+\*\*Limitations:\*\*
+
+\- Strict validation may reject readable model-generated text.
+
+\- Fallback summaries use a fixed template.
+
+
+
+\### 4. Dataset
+
+\- Total records: 60,000.
+
+\- Synthetic records added: 15,000.
+
+\- Missing values: 0.
+
+
+
+Synthetic data supports reproducible testing but may not represent real-world student attendance.
+
+
+
+\### 5. Performance
+
+\- Generation time: 49,399.45 seconds.
+
+\- Total pipeline time: 49,402.14 seconds.
+
+\- Throughput: 1.21 records/second.
+
+
+
+CPU execution avoids GPU dependency but significantly increases generation time. Results depend on hardware and system load.
+
+
+
+\### 6. Future Improvements
+
+\- Evaluate GPU-based inference.
+
+\- Optimize batch size and token limits.
+
+\- Compare smaller and faster language models.
+
+\- Measure model-candidate acceptance and fallback rates.
+
+\- Evaluate summary quality using real-world data.
+
+\- Monitor generation speed and output quality.
+

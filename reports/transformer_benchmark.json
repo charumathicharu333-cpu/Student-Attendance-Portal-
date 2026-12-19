@@ -1,0 +1,23 @@
+{
+    "task": "Day 24 Transformer attendance summary generation",
+    "model": "google/flan-t5-small",
+    "device": "cpu",
+    "records_processed": 60000,
+    "unique_students": 4999,
+    "batch_size": 32,
+    "max_new_tokens": 24,
+    "data_preparation_seconds": 0.123,
+    "model_loading_seconds": 2.261,
+    "generation_seconds": 49399.451,
+    "total_pipeline_seconds": 49402.14,
+    "records_per_second": 1.21,
+    "generated_summaries": 60000,
+    "empty_summaries": 0,
+    "status_distribution": {
+        "Present": 45097,
+        "Absent": 8887,
+        "Late": 6016
+    },
+    "torch_version": "2.16.0+cpu",
+    "transformers_version": "4.57.6"
+}

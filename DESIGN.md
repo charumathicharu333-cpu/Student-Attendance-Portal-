@@ -203,3 +203,133 @@ A separate real-world dataset is required for reliable validation.
 
 \- Benchmark output: reports/mlp\_benchmark.json.
 
+
+
+\## Day 24 – Hugging Face Transformer Architecture
+
+
+
+\### 1. Objective
+
+Generate concise attendance summaries using the Hugging Face FLAN-T5-small sequence-to-sequence Transformer model.
+
+
+
+\### 2. Dataset
+
+\- Total records: 60,000
+
+\- Unique students: 4,999
+
+\- Missing values: 0
+
+\- Random seed: 42
+
+\- Synthetic records added: 15,000
+
+
+
+\### 3. Architecture
+
+1\. Load external settings from `configs/transformer\_config.json`.
+
+2\. Prepare and validate 60,000 attendance records.
+
+3\. Load the FLAN-T5-small tokenizer and model.
+
+4\. Pin the model revision for reproducibility.
+
+5\. Convert attendance records into text prompts.
+
+6\. Process prompts in batches.
+
+7\. Generate candidate attendance summaries.
+
+8\. Validate generated summaries against original attendance details.
+
+9\. Use factual fallback summaries when model output is invalid.
+
+10\. Save final summaries and benchmark results.
+
+
+
+\### 4. Model Configuration
+
+\- Model: `google/flan-t5-small`
+
+\- Framework: PyTorch
+
+\- Library: Hugging Face Transformers
+
+\- Device: CPU
+
+\- Batch size: 32
+
+\- Maximum input length: 96 tokens
+
+\- Maximum new tokens: 24
+
+\- Beam search: 1
+
+
+
+\### 5. Performance Results
+
+\- Records processed: 60,000
+
+\- Final summaries: 60,000
+
+\- Empty summaries: 0
+
+\- Model loading time: 2.26 seconds
+
+\- Generation time: 49,399.45 seconds
+
+\- Total pipeline time: 49,402.14 seconds
+
+\- Throughput: 1.21 records/second
+
+
+
+\### 6. Validation and Error Handling
+
+The pipeline checks required columns, missing values, empty datasets, invalid batch sizes, unsupported devices and generated output counts. Invalid model candidates are replaced with factual summaries based on the original attendance data.
+
+
+
+\### 7. Testing
+
+\- Transformer unit tests: 15 passed.
+
+\- Full project tests: 110 passed.
+
+\- Tests cover prompt creation, summary validation, fallback handling, missing columns, missing values, invalid devices and batch-size errors.
+
+
+
+\### 8. Security
+
+\- Model revision is pinned.
+
+\- Configuration is maintained outside Python source code.
+
+\- Bandit security scan: 0 issues identified.
+
+\- Only synthetic student data is used.
+
+
+
+\### 9. Output Files
+
+\- `data/attendance/transformer\_outputs.csv`
+
+\- `reports/transformer\_benchmark.json`
+
+\- `configs/transformer\_config.json`
+
+
+
+\### 10. Design Considerations
+
+CPU-based Transformer generation is computationally expensive. Candidate validation helps prevent unsupported attendance details from being accepted. Factual fallback summaries ensure every record receives a non-empty summary. The measured throughput reflects this CPU environment and workload.
+

@@ -1,0 +1,16 @@
+
+{
+  "input_file": "data/attendance/cleaned_attendance.csv",
+  "target_records": 60000,
+  "synthetic_records": 15000,
+  "random_seed": 42,
+  "model_name": "google/flan-t5-small",
+  "cache_dir": "E:/huggingface-cache",
+  "device": "cpu",
+  "batch_size": 32,
+  "max_input_length": 96,
+  "max_new_tokens": 24,
+  "num_beams": 1,
+  "output_file": "data/attendance/transformer_outputs.csv",
+  "report_file": "reports/transformer_benchmark.json"
+}

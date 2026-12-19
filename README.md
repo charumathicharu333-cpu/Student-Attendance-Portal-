@@ -288,3 +288,87 @@ Implemented a Multi-Layer Perceptron (MLP) using PyTorch to classify handwritten
 ### Run
 ```bash
 python -m src.attendance.run_mlp
+
+ 
+
+## Day 24 – Hugging Face Transformer Attendance Summary Generation
+
+### Overview
+
+Implemented an attendance summary generation pipeline using the Hugging Face FLAN-T5-small sequence-to-sequence Transformer model.
+
+### Features
+
+- Processes 60,000 attendance records.
+- Uses the FLAN-T5-small model.
+- Generates attendance summary candidates in batches.
+- Validates generated summaries against original attendance details.
+- Uses factual fallback summaries when model output is invalid.
+- Supports CPU inference.
+- Uses configurable model and pipeline settings.
+- Pins the Hugging Face model revision for safer reproducibility.
+- Saves generated summaries and benchmark results.
+
+### Dataset Results
+
+| Metric | Result |
+|---|---:|
+| Total records processed | 60,000 |
+| Unique students | 4,999 |
+| Missing values | 0 |
+| Empty final summaries | 0 |
+| Batch size | 32 |
+| Model | google/flan-t5-small |
+| Device | CPU |
+
+### Performance
+
+| Metric | Result |
+|---|---:|
+| Model loading time | 2.26 seconds |
+| Generation time | 49,399.45 seconds |
+| Total pipeline time | 49,402.14 seconds |
+| Throughput | 1.21 records/second |
+
+*Performance was measured on CPU. Final summaries include validated model candidates and factual fallback summaries where required.*
+
+### Generated Files
+
+- `data/attendance/transformer_outputs.csv`
+- `reports/transformer_benchmark.json`
+- `configs/transformer_config.json`
+
+### Run the Transformer Pipeline
+
+```cmd
+scripts\run_transformer.bat
+```
+
+### Run Transformer Tests
+
+```cmd
+pytest tests\test_transformer.py -v
+```
+
+### Full Project Tests
+
+```cmd
+pytest -v
+```
+
+### Security Scan
+
+```cmd
+python -m bandit -r src -ll
+```
+
+### Validation Results
+
+- Transformer unit tests: 15 passed.
+- Full project tests: 110 passed.
+- Bandit security findings: 0.
+
+### Technologies
+
+Python, PyTorch, Hugging Face Transformers, FLAN-T5, SentencePiece, Pandas, Pytest, Bandit.
+
